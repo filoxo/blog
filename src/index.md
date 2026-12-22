@@ -11,10 +11,10 @@ pagination:
 <div class="space-y-16 mb-12">
   {%- for post in posts -%}
   <section>
-    <h1 class="mb-4 text-2xl text-red-600">
+    <h1 class="mb-4 text-2xl text-red-600" style="view-transition-name: post-title-{{ post.fileSlug | slugify }}">
       <a class="text-balance" href="{{ post.url }}">{{ post.data.title }}</a>
     </h1>
-    <div class="text-red-600 mb-4">{{ post.date | date }}</div>
+    <div class="text-red-600 mb-4" style="view-transition-name: post-date-{{ post.fileSlug | slugify }}">{{ post.date | date }}</div>
     <div class="prose dark:prose-invert">
       <p>
         {{- post.data.page.excerpt or post.data.excerpt | striptags }}

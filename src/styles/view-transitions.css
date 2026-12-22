@@ -1,0 +1,32 @@
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 300ms;
+    animation-timing-function: ease-out;
+  }
+
+  ::view-transition-old(root) {
+    animation: 180ms ease-in both page-exit;
+  }
+
+  ::view-transition-new(root) {
+    animation: 240ms ease-out 60ms both page-enter;
+  }
+}
+
+@keyframes page-exit {
+  to {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}

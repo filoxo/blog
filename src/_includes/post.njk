@@ -3,8 +3,8 @@ layout: 'base.njk'
 ---
 
 <article class="mb-12">
-  <h1 class="mb-4 text-2xl text-red-600">{{ title }}</h1>
-  <p class="mb-4 text-red-600">{{ page.date | date }}</p>
+  <h1 class="mb-4 text-2xl text-red-600" style="view-transition-name: post-title-{{ page.fileSlug | slugify }}">{{ title }}</h1>
+  <p class="mb-4 text-red-600" style="view-transition-name: post-date-{{ page.fileSlug | slugify }}">{{ page.date | date }}</p>
   <div class="space-y-6">
     <div class="prose prose-headings:text-2xl prose-headings:font-normal prose-a:text-red-500 prose-code:rounded-sm prose-code:bg-gray-200 prose-code:px-1 prose-code:text-black prose-img:rounded-xl dark:prose-invert">
       {{ content | safe }}
