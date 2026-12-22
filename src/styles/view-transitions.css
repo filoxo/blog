@@ -8,6 +8,20 @@
     animation-timing-function: ease-out;
   }
 
+  body > header {
+    view-transition-name: site-header;
+  }
+
+  /* Show only the incoming header at its final position. */
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+
+  ::view-transition-group(site-header),
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+
   ::view-transition-old(root) {
     animation: 180ms ease-in both page-exit;
   }
